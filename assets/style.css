@@ -301,6 +301,7 @@ small { display: block; color: var(--text-2); font-weight: 400; font-size: 0.8re
   text-decoration: none;
 }
 .contact .mail { white-space: nowrap; }
+.contact + .contact { margin-top: 12px; }
 @media (max-width: 420px) { .contact .mail { font-size: 13px; } }
 
 /* ---------- Alt bilgi ---------- */
