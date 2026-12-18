@@ -1,0 +1,381 @@
+/* Minerva Nail Art Studio — minervanailstudio.com
+   Tek dosya, dış kaynak yok. Renkler ve ölçüler mobil uygulamadan:
+   minerva_app/lib/theme/app_colors.dart ve app_theme.dart. */
+
+@font-face {
+  font-family: "Poppins";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/Poppins-Regular.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/Poppins-Medium.ttf") format("truetype");
+}
+@font-face {
+  font-family: "Poppins";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/Poppins-SemiBold.ttf") format("truetype");
+}
+
+:root {
+  /* AppColors */
+  --purple: #7b4dff;
+  --purple-light: #a88bff;
+  --pink: #ffb6c1;
+  --light-purple: #f3e8ff;
+  --bg: #fbf9ff;
+  --surface: #ffffff;
+  --border: #ede7f8;
+  --text: #2e2a3b;
+  --text-2: #8b86a0;
+  --text-3: #b4afc4;
+  /* Hizmet ikon zeminleri (SalonService._palette) */
+  --tint-1: #f4ebff;
+  --tint-2: #ffeff4;
+  --tint-3: #eff0ff;
+  --tint-4: #fdf0ff;
+
+  --radius: 18px;                                   /* AppTheme.radius */
+  --shadow: 0 8px 24px rgba(123, 77, 255, 0.06);    /* AppColors.cardShadow */
+  --gradient: linear-gradient(90deg, var(--purple), var(--purple-light));
+  --soft: linear-gradient(135deg, #f6efff, #fff1f5);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--purple); text-underline-offset: 3px; }
+
+.wrap {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Üst bar: uygulamanın ana ekran başlığı ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0 18px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+}
+.brand img {
+  width: 44px; height: 44px;
+  border-radius: 10px;               /* ikon köşesi: kenarın %22,5'i */
+  box-shadow: var(--shadow);
+}
+.wordmark {
+  color: var(--purple);
+  font-weight: 500;
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  line-height: 1.15;
+}
+.wordmark small {
+  display: block;
+  color: var(--pink);
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.36em;
+}
+.topbar .lang { font-size: 0.85rem; font-weight: 500; text-decoration: none; }
+
+/* ---------- Hero kartı ---------- */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--soft);
+  padding: 34px 26px 36px;
+}
+.hero::before {                       /* sağ üstteki pembe hale */
+  content: "";
+  position: absolute;
+  right: -50px; top: -50px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 182, 193, 0.6), rgba(255, 182, 193, 0));
+}
+.hero .flower {
+  position: absolute;
+  right: 6px; bottom: -14px;
+  width: 140px; height: 140px;
+  fill: var(--purple);
+  stroke: none;
+  opacity: 0.16;
+}
+.hero h1, .hero p { position: relative; max-width: 300px; }
+.hero h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 12px;
+}
+.hero p {
+  color: var(--text-2);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 260px;
+}
+
+/* ---------- Düğmeler: GradientButton ---------- */
+
+.stores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 18px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 16px;
+  border-radius: 26px;
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+  box-shadow: 0 8px 18px rgba(123, 77, 255, 0.28);
+}
+.btn svg { width: 18px; height: 18px; stroke-width: 2; }
+.btn[aria-disabled="true"] {          /* uygulamadaki pasif düğme: soluk, şekli aynı */
+  opacity: 0.45;
+  box-shadow: none;
+  cursor: default;
+}
+
+.soon {
+  margin: 14px 0 0;
+  color: var(--text-2);
+  font-size: 0.85rem;
+  text-align: center;
+}
+.badge, .pill {
+  display: inline-block;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: var(--light-purple);
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 0.78rem;
+  margin-right: 4px;
+}
+
+/* ---------- Bölümler ---------- */
+
+.section { margin: 40px 0 0; }
+
+.section h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0 0 12px;
+}
+
+.card {
+  display: block;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px;
+}
+
+.note {
+  color: var(--text-2);
+  font-size: 0.85rem;
+  margin: 12px 4px 0;
+}
+
+/* Hizmet kartları: ana ekrandaki "Hizmetlerimiz" şeridi */
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.services li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  font-weight: 500;
+  line-height: 1.35;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.services li.wide { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+small { display: block; color: var(--text-2); font-weight: 400; font-size: 0.8rem; margin-top: 3px; }
+
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px; height: 44px;
+  border-radius: 14px;
+  color: var(--purple);
+}
+.tile svg { width: 22px; height: 22px; }
+.t1 { background: var(--tint-1); }
+.t2 { background: var(--tint-2); }
+.t3 { background: var(--tint-3); }
+.t4 { background: var(--tint-4); }
+
+.steps {
+  counter-reset: step;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 4px 0 16px 46px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0; top: 0;
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--light-purple);
+  color: var(--purple);
+  font-weight: 600;
+  font-size: 0.85rem;
+  display: grid;
+  place-items: center;
+}
+.steps li:last-child { padding-bottom: 0; }
+
+.hours { width: 100%; border-collapse: collapse; }
+.hours td { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.hours tr:first-child td { padding-top: 0; }
+.hours tr:last-child td { border-bottom: 0; padding-bottom: 0; }
+.hours td:last-child { text-align: right; font-weight: 600; }
+.hours .closed td:first-child { color: var(--text-2); }
+.hours .pill { margin: 0; }
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--purple);
+  font-weight: 600;
+  text-decoration: none;
+}
+.contact .mail { white-space: nowrap; }
+@media (max-width: 420px) { .contact .mail { font-size: 13px; } }
+
+/* ---------- Alt bilgi ---------- */
+
+.footer {
+  margin: 48px 0 0;
+  padding: 24px 0 40px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-3);
+  font-size: 0.8rem;
+}
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin-bottom: 8px;
+}
+.footer a { color: var(--text-2); text-decoration: none; }
+.footer a:hover { color: var(--purple); }
+
+/* ---------- Metin sayfaları (gizlilik, 404) ---------- */
+
+.doc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 26px 22px 30px;
+}
+.doc h1 {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0 0 6px;
+}
+.doc .updated { color: var(--text-2); font-size: 0.85rem; margin: 0 0 20px; }
+.doc h2 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 28px 0 6px;
+  scroll-margin-top: 24px;
+}
+.doc h2 a.anchor { color: var(--text-3); text-decoration: none; margin-left: 6px; opacity: 0; }
+.doc h2:hover a.anchor, .doc h2:target a.anchor { opacity: 1; }
+.doc h2:target {
+  background: var(--light-purple);
+  border-radius: 10px;
+  padding: 4px 10px;
+  margin-left: -10px; margin-right: -10px;
+}
+.doc p, .doc li { color: #4a4558; }
+.doc ul { padding-left: 20px; }
+.doc li { margin: 4px 0; }
+
+.center-page { text-align: center; padding: 48px 26px; }
+.center-page img { width: 96px; height: 96px; border-radius: 22px; box-shadow: var(--shadow); }
+.center-page h1 { font-size: 1.4rem; font-weight: 600; margin: 18px 0 6px; }
+.center-page p { color: var(--text-2); margin: 0 0 22px; }
+.center-page .btn { padding: 0 28px; }
+.center-page h1, .center-page p { max-width: none; }
+
+@media (min-width: 720px) {
+  body { font-size: 16px; }
+  .topbar { padding-top: 32px; }
+  .hero { padding: 48px 40px 52px; }
+  .hero h1 { font-size: 2.2rem; max-width: 380px; }
+  .hero p { max-width: 320px; font-size: 1rem; }
+  .hero .flower { width: 180px; height: 180px; right: 24px; }
+  .services { grid-template-columns: 1fr 1fr 1fr; }
+  .doc { padding: 36px 40px 40px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a, .btn { transition: color 0.15s, opacity 0.15s, transform 0.15s; }
+  a.btn:hover { transform: translateY(-1px); }
+}
